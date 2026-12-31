@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Factory Plan",
+    "slug": "factory-plan-mobile",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "vn.factoryplan.mobile",
+      "versionCode": 2,
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Cho phép chụp ảnh minh chứng sản lượng."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}

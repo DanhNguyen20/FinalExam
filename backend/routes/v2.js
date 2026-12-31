@@ -1,0 +1,22 @@
+const router = require("express").Router();
+const { auth, access } = require("../middleware/auth");
+const a = require("../controllers/authController");
+const c = require("../controllers/resourceController");
+const x = require("../controllers/actionController");
+const d = require("../controllers/dashboardController");
+
+router.post("/login", a.login);
+router.post("/register", a.register);
+router.get("/app", a.appInfo);
+router.use(auth);
+router.post("/password", a.password);
+router.get("/meta", a.meta);
+router.get("/dashboard", d.summary);
+router.get("/photo/:id", x.photo);
+router.post("/action/:res/:id", x.action);
+router.get("/:res", access(false), c.list);
+router.get("/:res/:id", access(false), c.getOne);
+router.post("/:res", access(true), c.create);
+router.put("/:res/:id", access(true), c.update);
+router.delete("/:res/:id", access(true), c.remove);
+module.exports = router;
