@@ -9,7 +9,8 @@
       "package": "vn.factoryplan.mobile",
       "versionCode": 2,
       "permissions": [
-        "CAMERA"
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
@@ -28,6 +29,11 @@
           }
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8453ace2-b154-4e7a-bb9a-6e33a1f41706"
+      }
+    }
   }
 }
