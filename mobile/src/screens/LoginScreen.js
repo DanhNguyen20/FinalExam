@@ -27,7 +27,7 @@ export default function Login({ onDone }) {
     setBusy(false);
   }
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#eaf1ff' }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }} keyboardShouldPersistTaps="handled">
       <View style={{ padding: 24 }}>
         <Text style={s.logo}>Factory<Text style={{ color: C.c }}>Plan</Text></Text>
         <Text style={{ color: C.muted, fontSize: 16, marginTop: 6 }}>Vào ca thôi.</Text>

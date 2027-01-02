@@ -13,7 +13,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      <RNStatusBar barStyle="dark-content" backgroundColor={C.white} />
+      <RNStatusBar barStyle="light-content" backgroundColor={C.white} />
       {signed === null ? <View style={s.center}><ActivityIndicator size="large" color={C.v} /></View> : signed ? <AppNavigator logout={logout} /> : <LoginScreen onDone={() => setSigned(true)} />}
     </KeyboardAvoidingView>
     </SafeAreaProvider>

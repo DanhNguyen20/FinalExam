@@ -4,13 +4,12 @@
     "slug": "factory-plan-mobile",
     "version": "2.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "android": {
       "package": "vn.factoryplan.mobile",
       "versionCode": 2,
       "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO"
+        "CAMERA"
       ]
     },
     "plugins": [
@@ -29,11 +28,6 @@
           }
         }
       ]
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "8453ace2-b154-4e7a-bb9a-6e33a1f41706"
-      }
-    }
+    ]
   }
 }

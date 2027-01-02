@@ -23,7 +23,7 @@ export function Chips({ label, options, value, onChange }) {
   );
 }
 export function Tag({ value, text }) {
-  const [bg, fg] = TAG[value] || ['#f1f5f9', '#475569'];
+  const [bg, fg] = TAG[value] || ['#222b45', '#b8c0d6'];
   return <Text style={[s.tag, { backgroundColor: bg, color: fg }]}>{text}</Text>;
 }
 export const Bar = ({ p }) => (<View style={s.bar}><View style={[s.barFill, { width: `${p}%` }]} /></View>);

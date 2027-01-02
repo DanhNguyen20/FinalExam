@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap");
 :root{--ink:#111827;--muted:#64748b;--bg:#f5f7fb;--card:#fff;--line:#e5e7eb;--v:#2563eb;--c:#2563eb;--p:#dc2626;--grad:#2563eb}
 *{box-sizing:border-box;margin:0}
 body{font:15px/1.5 "Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
@@ -121,3 +122,28 @@ nav{background:#fff;color:var(--ink);border-right:1px solid var(--line)}.menu bu
 .mark .gear{transform-origin:106px 106px;animation:turn 40s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
 .mark .belt{animation:belt 1.6s linear infinite}@keyframes belt{to{stroke-dashoffset:-26}}
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin-top:16px}.meter.thin{margin:6px 0 14px}
+
+/* Giao diện "Hắc diện và vàng champagne" */
+:root{--ink:#f3eee2;--muted:#97a1ba;--bg:#0b1020;--card:#131a2d;--line:#2a3350;--v:#d9b46a;--c:#d9b46a;--grad:#d9b46a;color-scheme:dark}
+body{font-family:"Be Vietnam Pro","Segoe UI",sans-serif;background:radial-gradient(1100px 500px at 85% -10%,#1d2745,transparent) fixed,var(--bg)}
+h1,h2,.kpi strong,.chips b{font-family:"Playfair Display",Georgia,serif;letter-spacing:.01em}
+nav{background:#0e1426;color:var(--ink);border-color:var(--line)}.menu button{color:var(--muted)}.menu button:hover{background:#1a223a;color:var(--ink)}.menu button.on{background:linear-gradient(90deg,#d9b46a26,transparent);color:var(--v);box-shadow:inset 3px 0 var(--v)}
+.panel,.kpi,.bento button,.bento .w2,.chips button,.auth main,#sheet,.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:none}
+.kpi,.panel{border-top-color:#d9b46a66}.bento button:hover{background:#19223a;border-color:var(--v)}
+input,select,textarea{background:#0e1426;color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.btn{border-radius:4px}button.btn:not(.ghost):not(.danger),a.btn:not(.ghost):not(.danger),.pri{background:linear-gradient(135deg,#ecd29a,#c39a4c);color:#171205;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.donut b,.area circle{background:var(--card);fill:var(--card)}.bars>div:nth-child(even) i{background:#8d7745}.me>b{color:#171205}.hero,.auth aside{background:transparent}
+:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+.lamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.lamp{--l:#64748b;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--l);padding:22px;min-height:190px}.lamp i{float:right;width:18px;height:18px;border-radius:50%;background:var(--l);box-shadow:0 0 22px 5px var(--l)}
+.lamp h3{font-size:18px}.lamp strong{display:block;font:700 34px "Playfair Display",serif;color:var(--l);margin:18px 0 6px}.lamp p{color:var(--muted)}.lamp.run{--l:#3fd49a}.lamp.stop{--l:#ff5d6c}.lamp.fix{--l:#f0a94b}
+#andon:fullscreen,:fullscreen #andon .lamp strong{font-size:48px}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.land,.auth aside,.auth main{background:radial-gradient(900px 480px at 82% 0,#222d52,transparent 70%),var(--bg);color:var(--ink)}
+.land .ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.bento button:hover{background:#19223a}.menu button:hover{background:#1a223a;color:var(--ink)}
+.tag{background:#222b45;color:#b8c0d6}.tag.open,.tag.paused,.tag.blocked,.tag.urgent,.tag.false,.tag.cancelled{background:#3d1821;color:#ff8b95}
+.tag.maintenance{background:#3b2a12;color:#f5bd6c}.tag.in_progress{background:#3a3017;color:#ecd29a}.tag.completed,.tag.closed{background:#123528;color:#5fe0ae}.tag.planned{background:#102f3a;color:#72d3e8}
+.mini{background:#1d2740;color:#ecd29a}tbody tr:hover{background:#19223a}.gauge span{background:var(--card)}
+.line>div{background:repeating-linear-gradient(90deg,#1b243d 0 calc(100%/14 - 2px),transparent 0 calc(100%/14))}
+.note.bad,.alert{background:#3d1821;border-color:#ff5d6c;color:#ffd5d9}.note.warn{background:#3b2a12;border-color:#f0a94b}.note.ok{background:#123528;border-color:#3fd49a}

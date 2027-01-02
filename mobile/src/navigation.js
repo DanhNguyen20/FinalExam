@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
-import { NavigationContainer, useFocusEffect } from '@react-navigation/native';
+import { DarkTheme, NavigationContainer, useFocusEffect } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { api } from './api';
@@ -48,7 +48,7 @@ export default function AppNavigator({ logout }) {
     </Tabs.Navigator>
   );
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={{ ...DarkTheme, colors: { ...DarkTheme.colors, primary: C.v, background: C.bg, card: C.white, text: C.ink, border: C.line } }}>
       <Stack.Navigator>
         <Stack.Screen name="Tabs" component={MainTabs} options={{ headerShown: false }} />
         <Stack.Screen name="List" options={{ title: 'Danh sách' }}>{p => <ListRoute {...p} meta={meta} />}</Stack.Screen>

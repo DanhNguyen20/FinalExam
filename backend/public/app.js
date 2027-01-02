@@ -2,6 +2,7 @@ const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => 
 const root = $("#root"), sheet = $("#sheet");
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const ICON = {
+  andon: "M3 4h18v12H3zM8 21h8M12 16v5M7 9h3v3H7zM14 9h3v3h-3z",
   insight: "M4 19l5-7 4 3 7-10M15 5h5v5M3 21h18",
   home: "M3 11l9-8 9 8v10h-6v-6H9v6H3z", orders: "M7 3h10v4H7zM5 5H4v16h16V5h-1M8 12h8M8 16h5", operations: "M3 5h9v4H3zM8 11h9v4H8zM12 17h9v4h-9z",
   centers: "M3 21V9l6 4V9l6 4V3h6v18zM7 17h2M13 17h2", logs: "M3 21h18M6 17v-5M11 17V6M16 17v-8", stops: "M8 3h8l5 5v8l-5 5H8l-5-5V8zM12 8v5M12 16v.5",
@@ -35,11 +36,11 @@ async function api(path, method = "GET", body) {
 const T_PATH = "M32 62H100M66 62V150", D_PATH = "M122 62V150H134C168 150 180 128 180 106S168 62 134 62H122";
 function mark(extra = "") {
   return `<svg class="mark ${extra}" viewBox="0 0 212 212" role="img" aria-label="Logo TD">
-  <rect x="4" y="4" width="204" height="204" rx="52" fill="#0f1f4d"/>
-  <circle class="gear" cx="106" cy="106" r="84" fill="none" stroke="#2f4a94" stroke-width="12" stroke-dasharray="11 11"/>
-  <path d="${T_PATH}" fill="none" stroke="#38bdf8" stroke-width="22" stroke-linejoin="round"/>
-  <path d="${D_PATH}" fill="none" stroke="#fbbf24" stroke-width="22" stroke-linejoin="round"/>
-  <path class="belt" d="${D_PATH}" fill="none" stroke="#0f1f4d" stroke-width="4" stroke-dasharray="10 16"/></svg>`;
+  <rect x="4" y="4" width="204" height="204" rx="52" fill="#10172b"/>
+  <circle class="gear" cx="106" cy="106" r="84" fill="none" stroke="#6d5a33" stroke-width="12" stroke-dasharray="11 11"/>
+  <path d="${T_PATH}" fill="none" stroke="#f3eee2" stroke-width="22" stroke-linejoin="round"/>
+  <path d="${D_PATH}" fill="none" stroke="#d9b46a" stroke-width="22" stroke-linejoin="round"/>
+  <path class="belt" d="${D_PATH}" fill="none" stroke="#10172b" stroke-width="4" stroke-dasharray="10 16"/></svg>`;
 }
 const factory = () => mark("factory");
 const logo = `<span class="logo">${mark("sm")}Factory<b>Plan</b></span>`;
@@ -79,7 +80,7 @@ function login() {
 const ROLE = { admin: "Quản trị", planner: "Điều độ", supervisor: "Giám sát", operator: "Công nhân" };
 async function start() {
   try { meta = await api("meta"); } catch (e) { login(); return toast(e.message); }
-  const items = [["home", "Tổng quan"], ...meta.resources.map(r => [r.key, r.title]), ["insight", "Điều độ thông minh"], ["report", "Báo cáo"], ["app", "Tải app"]];
+  const items = [["home", "Tổng quan"], ...meta.resources.map(r => [r.key, r.title]), ["insight", "Điều độ thông minh"], ["andon", "Bảng Andon"], ["report", "Báo cáo"], ["app", "Tải app"]];
   root.innerHTML = `<div class="shell"><nav>${logo}<div class="menu">${items.map(([k, t]) => `<button data-p="${k}">${icon(k)}<span>${t}</span></button>`).join("")}</div>
   <div class="me"><b>${esc(meta.me.name.trim().split(" ").pop()[0])}</b><span>${esc(meta.me.name)}<small>${ROLE[meta.me.role]}</small></span><button data-p="key" aria-label="Đổi mật khẩu" title="Đổi mật khẩu">${icon("key")}</button><button data-p="out" aria-label="Đăng xuất" title="Đăng xuất">${icon("out")}</button></div></nav><main id="view"></main></div>`;
   $("nav").onclick = e => {
@@ -113,6 +114,7 @@ async function show() {
   try {
     if (page === "app") { view.innerHTML = `<div class="get"></div>`; return appBox($(".get")); }
     if (page === "home") return await home(view, here);
+    if (page === "andon") return await andon(view, here);
     if (page === "insight") return await insight(view, here);
     if (page === "report") return await report(view, here);
     await list(view, here);
@@ -122,7 +124,7 @@ const progress = (o, logs) => Math.min(100, Math.round(sum(logs.filter(l => l.or
 const bar = p => `<div class="bar"><i style="width:${p}%"></i></div>`;
 function donut(orders) {
   const map = resource("orders").fields.find(f => f[0] === "status")[2];
-  const color = { in_progress: "#2563eb", planned: "#93b4f8", completed: "#059669", paused: "#d97706", draft: "#cbd5e1", cancelled: "#64748b" };
+  const color = { in_progress: "#d9b46a", planned: "#93b4f8", completed: "#059669", paused: "#d97706", draft: "#cbd5e1", cancelled: "#64748b" };
   let at = 0;
   const parts = Object.keys(map).map(k => { const a = at; at += orders.filter(o => o.status === k).length * 100 / (orders.length || 1); return `${color[k]} ${a}% ${at}%`; });
   return `<div class="donutwrap"><div class="donut" style="background:conic-gradient(${orders.length ? parts : "#e7e6f2 0 100%"})"><b>${orders.length}<small>lệnh</small></b></div><div>${Object.entries(map).map(([k, t]) => `<p class="key"><i style="background:${color[k]}"></i>${t}<b>${orders.filter(o => o.status === k).length}</b></p>`).join("")}</div></div>`;
@@ -149,7 +151,7 @@ async function home(view, here) {
   const onTime = active.length ? Math.round((active.length - lates.length) * 100 / active.length) : 100;
   const running = machines.filter(m => !open.some(s => s.workCenter === m._id) && ops.some(o => o.workCenter === m._id && o.status === "in_progress"));
   const diff = good[6] - good[5];
-  const kpis = [["Sản phẩm đạt hôm nay", num(good[6]), `${diff >= 0 ? "▲" : "▼"} ${num(Math.abs(diff))} so với hôm qua`, good, "#2563eb", "logs"],
+  const kpis = [["Sản phẩm đạt hôm nay", num(good[6]), `${diff >= 0 ? "▲" : "▼"} ${num(Math.abs(diff))} so với hôm qua`, good, "#d9b46a", "logs"],
     ["Máy đang chạy", `${running.length}/${machines.length}`, open.length ? `${open.length} máy đang dừng` : "Không có máy dừng", running.length * 100 / (machines.length || 1), "#059669", "centers"],
     ["Tỷ lệ lỗi", rate + "%", "Tính trên mọi bản ghi", rates, "#dc2626", "logs"],
     ["Lệnh đúng hạn", onTime + "%", lates.length ? `${lates.length} lệnh trễ hạn` : "Không có lệnh trễ", onTime, "#d97706", "orders"]];
@@ -339,6 +341,23 @@ async function insight(view, here) {
   view.innerHTML = `<div class="top"><h1>Điều độ thông minh</h1></div>
   <section class="panel"><h3>Nên làm lệnh nào trước</h3><p class="muted">Xếp theo hạn giao gần nhất. Dự báo dựa trên sản lượng đạt trung bình mỗi ngày đã ghi.</p>
   ${rows.length ? `<div class="scroll"><table><thead><tr><th>Thứ tự</th><th>Lệnh</th><th>Còn lại</th><th>Cần mỗi ngày</th><th>Đang đạt mỗi ngày</th><th>Dự kiến xong</th><th>Đánh giá</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.o.orderCode)}</b> ${esc(r.o.productName)}</td><td>${num(r.left)}</td><td>${num(r.need)}</td><td>${num(Math.round(r.rate))}</td><td>${r.eta === null ? "–" : date(r.eta)}</td><td><span class="tag ${r.state[0]}">${r.state[1]}</span></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">Không có lệnh đang mở.</div>`}</section>
-  <div class="grid two"><section class="panel"><h3>Tải máy 7 ngày tới</h3>${load.map(m => `<p class="key">${esc(m.name)}<b>${m.busy}/7 ngày</b></p>${meter(m.busy * 100 / 7, m.busy >= 6 ? "#dc2626" : m.busy ? "#2563eb" : "#cbd5e1")}`).join("") || `<div class="empty">Chưa có tổ máy.</div>`}</section>
+  <div class="grid two"><section class="panel"><h3>Tải máy 7 ngày tới</h3>${load.map(m => `<p class="key">${esc(m.name)}<b>${m.busy}/7 ngày</b></p>${meter(m.busy * 100 / 7, m.busy >= 6 ? "#dc2626" : m.busy ? "#d9b46a" : "#cbd5e1")}`).join("") || `<div class="empty">Chưa có tổ máy.</div>`}</section>
   <section class="panel"><h3>Nguyên nhân dừng máy nhiều nhất</h3>${top.map(([k, v]) => `<p class="key">${esc(k)}<b>${num(v)} phút</b></p>${meter(v * 100 / max, "#d97706")}`).join("") || `<div class="empty">Chưa ghi nhận lần dừng máy nào.</div>`}</section></div>`;
+}
+
+/* Bảng Andon: màn hình lớn treo ở xưởng, tự làm mới mỗi 15 giây */
+async function andon(view, here) {
+  const [machines, ops, stops, logs] = await Promise.all(["centers", "operations", "stops", "logs"].map(k => api(k)));
+  if (here !== page) return;
+  const today = dayStart(0), made = sum(logs.filter(l => +new Date(l.reportDate) >= today), "goodQuantity");
+  const tiles = machines.map(m => {
+    const stop = stops.find(x => x.workCenter === m._id && x.status === "open");
+    const op = ops.find(x => x.workCenter === m._id && x.status === "in_progress");
+    const [cls, label, note] = stop ? ["stop", "Đang dừng", stop.reason] : m.status === "maintenance" ? ["fix", "Bảo trì", "Tạm ngưng nhận việc"] : op ? ["run", "Đang chạy", op.name] : ["idle", "Sẵn sàng", "Chưa có việc"];
+    return `<article class="lamp ${cls}"><i></i><h3>${esc(m.name)}</h3><strong>${label}</strong><p>${esc(note || "")}</p></article>`;
+  }).join("");
+  view.innerHTML = `<div id="andon"><div class="top"><div><h1>Bảng Andon</h1><p class="muted">Đạt hôm nay: <b>${num(made)}</b> sản phẩm, cập nhật lúc ${new Date().toLocaleTimeString("vi-VN")}</p></div><button class="btn" id="full">Toàn màn hình</button></div><div class="lamps">${tiles || `<div class="empty">Chưa có tổ máy. Hãy thêm tổ máy trước.</div>`}</div></div>`;
+  view.querySelector("#full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  clearTimeout(andon.timer);
+  andon.timer = setTimeout(() => { if (page === "andon" && view.querySelector("#andon")) andon(view, page).catch(() => {}); }, 15000);
 }
